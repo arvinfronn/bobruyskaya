@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Рендеры проекта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&family=Manrope:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d1b19;--soft:#6d6862;--line:#dedad5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Manrope,"Segoe UI",sans-serif}
+a{color:inherit;text-underline-offset:4px}
+button,.btn{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.cover{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);height:100vh;height:100svh;min-height:480px}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.intro{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px clamp(20px,5vw,72px)}
+h1{font:400 clamp(40px,5.2vw,76px)/1.05 Cormorant,Georgia,serif;margin:0 0 28px;text-wrap:balance;overflow-wrap:break-word}
+.people{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 32px;margin:0 0 36px}
+.people p{margin:0}
+.people span{color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 26px;border:1px solid var(--ink);border-radius:6px;text-decoration:none}
+.btn.main{background:var(--ink);color:#fff}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.main:hover{background:#3b3733}
+
+.bar{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;gap:24px;padding:12px clamp(12px,3vw,48px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:28px;overflow-x:auto;flex:1;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:0 2px;color:var(--soft);border-bottom:2px solid transparent;outline-offset:-2px}
+.tabs button:hover{color:var(--ink)}
+.tabs [aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.dl{position:relative;flex:none}
+.dl summary{list-style:none}
+.dl summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,86vw);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px #0002;padding:8px}
+.menu button{display:flex;width:100%;justify-content:space-between;gap:16px;padding:12px;border-radius:5px;text-align:left}
+.menu button:hover{background:#f3f1ee}
+.menu button:disabled{cursor:progress}
+.menu span:last-child{color:var(--soft);white-space:nowrap}
+
+.grid{display:flex;flex-wrap:wrap;gap:6px;padding:6px clamp(6px,3vw,48px);scroll-margin-top:70px;--h:380px}
+.grid::after{content:"";flex:1000 0 0}
+.shot{position:relative;flex:var(--r) 1 calc(var(--r)*var(--h));aspect-ratio:var(--r);max-width:calc(var(--r)*var(--h)*1.7);background:#eeebe7}
+.shot button{display:block;width:100%;height:100%;padding:0;cursor:zoom-in}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot a{position:absolute;right:10px;bottom:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:6px;background:#1d1b19b8;color:#fff;opacity:0;transition:opacity .15s}
+.shot:hover a,.shot a:focus-visible{opacity:1}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.next{display:flex;justify-content:center;padding:48px 16px 72px}
+footer{border-top:1px solid var(--line);padding:28px clamp(16px,3vw,48px);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer p{margin:0;color:var(--soft)}
+footer a{color:var(--ink)}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#141312;color:#fff;overflow:hidden}
+dialog :focus-visible{outline-color:#fff}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.top{display:flex;align-items:center;gap:4px;padding:6px 12px}
+.top p{margin:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:6px;color:#fff;flex:none}
+.ico:hover{background:#ffffff24}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:pan-y pinch-zoom}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage .ico{position:absolute;top:50%;translate:0 -50%;background:#14131299;width:52px;height:64px}
+#prev{left:8px}#nxt{right:8px}
+
+@media(max-width:760px){
+ .cover{grid-template-columns:none;grid-template-rows:minmax(0,1fr) auto}
+ .intro{padding:28px 20px 36px}
+ h1{margin-bottom:16px}.people{margin-bottom:24px;flex-direction:column}
+ .bar{gap:12px}.tabs{gap:20px}.dl .btn{padding:8px 14px}
+ .grid{--h:215px;gap:4px}
+ .stage .ico{display:none}
+}
+@media(hover:none){.shot a{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <img id="cover" alt="">
+  <div class="intro">
+    <h1 id="title"></h1>
+    <div class="people" id="people"></div>
+    <div class="actions">
+      <button class="btn main" id="start">Начать показ</button>
+      <a class="btn" href="#gallery">Все рендеры</a>
+    </div>
+  </div>
+</header>
+<nav class="bar" aria-label="Помещения">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <details class="dl" id="dl"><summary class="btn">Скачать</summary><div class="menu" id="menu"></div></details>
+</nav>
+<main>
+  <div class="grid" id="gallery" role="tabpanel"></div>
+  <div class="next"><button class="btn" id="next"></button></div>
+</main>
+<footer><div class="people" id="credits" style="margin:0"></div><p id="until" hidden></p></footer>
+
+<dialog id="viewer" aria-label="Просмотр рендера">
+  <div class="top">
+    <p id="where"></p>
+    <a class="ico" id="save" aria-label="Скачать рендер" title="Скачать рендер"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>
+    <button class="ico" id="full" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    <button class="ico" id="close" aria-label="Закрыть" title="Закрыть"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="stage" id="stage">
+    <img id="big" alt="">
+    <button class="ico" id="prev" aria-label="Предыдущий"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="ico" id="nxt" aria-label="Следующий"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+
+<script id="data" type="application/json">{"title":"Бобруйская","designer":"Ксения Богданова","designerRole":"Дизайнер интерьера","designerTelegram":"https://t.me/ksenia_bgdnva","visualizer":"Аслам","visualizerRole":"Визуализатор","visualizerTelegram":"https://t.me/aaslambek","availableUntil":"","cover":"full/1-20.jpg","rooms":[{"name":"Прихожая, Гостиная, Кухня","folder":"1. Прихожая, Гостиная, Кухня","shots":[{"thumb":"img/1-01-s.jpg","view":"full/1-01.jpg","full":"full/1-01.jpg","name":"Прихожая, Гостиная, Кухня 01.jpg","bytes":2143611,"ratio":0.8},{"thumb":"img/1-02-s.jpg","view":"full/1-02.jpg","full":"full/1-02.jpg","name":"Прихожая, Гостиная, Кухня 02.jpg","bytes":2110652,"ratio":0.8},{"thumb":"img/1-03-s.jpg","view":"full/1-03.jpg","full":"full/1-03.jpg","name":"Прихожая, Гостиная, Кухня 03.jpg","bytes":2198172,"ratio":0.8},{"thumb":"img/1-04-s.jpg","view":"full/1-04.jpg","full":"full/1-04.jpg","name":"Прихожая, Гостиная, Кухня 04.jpg","bytes":2530582,"ratio":0.8},{"thumb":"img/1-05-s.jpg","view":"full/1-05.jpg","full":"full/1-05.jpg","name":"Прихожая, Гостиная, Кухня 05.jpg","bytes":2512111,"ratio":0.8},{"thumb":"img/1-06-s.jpg","view":"full/1-06.jpg","full":"full/1-06.jpg","name":"Прихожая, Гостиная, Кухня 06.jpg","bytes":3082400,"ratio":0.8},{"thumb":"img/1-07-s.jpg","view":"full/1-07.jpg","full":"full/1-07.jpg","name":"Прихожая, Гостиная, Кухня 07.jpg","bytes":2346461,"ratio":0.8},{"thumb":"img/1-08-s.jpg","view":"full/1-08.jpg","full":"full/1-08.jpg","name":"Прихожая, Гостиная, Кухня 08.jpg","bytes":4826259,"ratio":0.8},{"thumb":"img/1-09-s.jpg","view":"full/1-09.jpg","full":"full/1-09.jpg","name":"Прихожая, Гостиная, Кухня 09.jpg","bytes":4550009,"ratio":0.8},{"thumb":"img/1-10-s.jpg","view":"full/1-10.jpg","full":"full/1-10.jpg","name":"Прихожая, Гостиная, Кухня 10.jpg","bytes":3150982,"ratio":0.8},{"thumb":"img/1-11-s.jpg","view":"full/1-11.jpg","full":"full/1-11.jpg","name":"Прихожая, Гостиная, Кухня 11.jpg","bytes":3394679,"ratio":0.8},{"thumb":"img/1-12-s.jpg","view":"full/1-12.jpg","full":"full/1-12.jpg","name":"Прихожая, Гостиная, Кухня 12.jpg","bytes":3691574,"ratio":0.8},{"thumb":"img/1-13-s.jpg","view":"full/1-13.jpg","full":"full/1-13.jpg","name":"Прихожая, Гостиная, Кухня 13.jpg","bytes":3519422,"ratio":0.8},{"thumb":"img/1-14-s.jpg","view":"full/1-14.jpg","full":"full/1-14.jpg","name":"Прихожая, Гостиная, Кухня 14.jpg","bytes":2784265,"ratio":0.8},{"thumb":"img/1-15-s.jpg","view":"full/1-15.jpg","full":"full/1-15.jpg","name":"Прихожая, Гостиная, Кухня 15.jpg","bytes":2972451,"ratio":0.8},{"thumb":"img/1-16-s.jpg","view":"full/1-16.jpg","full":"full/1-16.jpg","name":"Прихожая, Гостиная, Кухня 16.jpg","bytes":2452025,"ratio":0.8},{"thumb":"img/1-17-s.jpg","view":"full/1-17.jpg","full":"full/1-17.jpg","name":"Прихожая, Гостиная, Кухня 17.jpg","bytes":2666295,"ratio":0.8},{"thumb":"img/1-18-s.jpg","view":"full/1-18.jpg","full":"full/1-18.jpg","name":"Прихожая, Гостиная, Кухня 18.jpg","bytes":3117445,"ratio":0.8},{"thumb":"img/1-19-s.jpg","view":"full/1-19.jpg","full":"full/1-19.jpg","name":"Прихожая, Гостиная, Кухня 19.jpg","bytes":3088106,"ratio":0.8},{"thumb":"img/1-20-s.jpg","view":"full/1-20.jpg","full":"full/1-20.jpg","name":"Прихожая, Гостиная, Кухня 20.jpg","bytes":4975867,"ratio":0.8}]},{"name":"Спальня","folder":"2. Спальня","shots":[{"thumb":"img/2-01-s.jpg","view":"full/2-01.jpg","full":"full/2-01.jpg","name":"Спальня 01.jpg","bytes":3724085,"ratio":0.8},{"thumb":"img/2-02-s.jpg","view":"full/2-02.jpg","full":"full/2-02.jpg","name":"Спальня 02.jpg","bytes":3835903,"ratio":0.8},{"thumb":"img/2-03-s.jpg","view":"full/2-03.jpg","full":"full/2-03.jpg","name":"Спальня 03.jpg","bytes":3488929,"ratio":0.8},{"thumb":"img/2-04-s.jpg","view":"full/2-04.jpg","full":"full/2-04.jpg","name":"Спальня 04.jpg","bytes":3022034,"ratio":0.8},{"thumb":"img/2-05-s.jpg","view":"full/2-05.jpg","full":"full/2-05.jpg","name":"Спальня 05.jpg","bytes":2364606,"ratio":0.8},{"thumb":"img/2-06-s.jpg","view":"full/2-06.jpg","full":"full/2-06.jpg","name":"Спальня 06.jpg","bytes":3432397,"ratio":0.8},{"thumb":"img/2-07-s.jpg","view":"full/2-07.jpg","full":"full/2-07.jpg","name":"Спальня 07.jpg","bytes":2784384,"ratio":0.8},{"thumb":"img/2-08-s.jpg","view":"full/2-08.jpg","full":"full/2-08.jpg","name":"Спальня 08.jpg","bytes":3464657,"ratio":0.8},{"thumb":"img/2-09-s.jpg","view":"full/2-09.jpg","full":"full/2-09.jpg","name":"Спальня 09.jpg","bytes":2472048,"ratio":0.8}]},{"name":"Санузел","folder":"3. Санузел","shots":[{"thumb":"img/3-01-s.jpg","view":"full/3-01.jpg","full":"full/3-01.jpg","name":"Санузел 01.jpg","bytes":4407928,"ratio":0.8},{"thumb":"img/3-02-s.jpg","view":"full/3-02.jpg","full":"full/3-02.jpg","name":"Санузел 02.jpg","bytes":4285041,"ratio":0.8},{"thumb":"img/3-03-s.jpg","view":"full/3-03.jpg","full":"full/3-03.jpg","name":"Санузел 03.jpg","bytes":4661695,"ratio":0.8},{"thumb":"img/3-04-s.jpg","view":"full/3-04.jpg","full":"full/3-04.jpg","name":"Санузел 04.jpg","bytes":3893239,"ratio":0.8},{"thumb":"img/3-05-s.jpg","view":"full/3-05.jpg","full":"full/3-05.jpg","name":"Санузел 05.jpg","bytes":4433501,"ratio":0.8},{"thumb":"img/3-06-s.jpg","view":"full/3-06.jpg","full":"full/3-06.jpg","name":"Санузел 06.jpg","bytes":5037229,"ratio":0.8},{"thumb":"img/3-07-s.jpg","view":"full/3-07.jpg","full":"full/3-07.jpg","name":"Санузел 07.jpg","bytes":4488608,"ratio":0.8},{"thumb":"img/3-08-s.jpg","view":"full/3-08.jpg","full":"full/3-08.jpg","name":"Санузел 08.jpg","bytes":3158461,"ratio":0.8},{"thumb":"img/3-09-s.jpg","view":"full/3-09.jpg","full":"full/3-09.jpg","name":"Санузел 09.jpg","bytes":3354498,"ratio":0.8},{"thumb":"img/3-10-s.jpg","view":"full/3-10.jpg","full":"full/3-10.jpg","name":"Санузел 10.jpg","bytes":3802288,"ratio":0.8},{"thumb":"img/3-11-s.jpg","view":"full/3-11.jpg","full":"full/3-11.jpg","name":"Санузел 11.jpg","bytes":3662279,"ratio":0.8}]},{"name":"Гардероб","folder":"4. Гардероб","shots":[{"thumb":"img/4-01-s.jpg","view":"full/4-01.jpg","full":"full/4-01.jpg","name":"Гардероб 01.jpg","bytes":2937931,"ratio":0.8},{"thumb":"img/4-02-s.jpg","view":"full/4-02.jpg","full":"full/4-02.jpg","name":"Гардероб 02.jpg","bytes":3751600,"ratio":0.8},{"thumb":"img/4-03-s.jpg","view":"full/4-03.jpg","full":"full/4-03.jpg","name":"Гардероб 03.jpg","bytes":3031642,"ratio":0.8},{"thumb":"img/4-04-s.jpg","view":"full/4-04.jpg","full":"full/4-04.jpg","name":"Гардероб 04.jpg","bytes":3506611,"ratio":0.8}]}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const all=D.rooms.flatMap((r,ri)=>r.shots.map((s,i)=>({...s,ri,i,room:r.name,n:r.shots.length})));
+const size=b=>b>=1048576?Math.round(b/1048576)+' МБ':Math.max(1,Math.round(b/1024))+' КБ';
+let room=0,at=0;
+
+document.title=D.title;
+$('title').textContent=D.title;
+$('cover').src=D.cover;
+const people=()=>[[D.designerRole,D.designer,D.designerTelegram],[D.visualizerRole,D.visualizer,D.visualizerTelegram]]
+  .filter(p=>p[1]||p[2]).map(([role,name,tg])=>{
+    const nick=(tg||'').trim().replace(/^(https?:\/\/)?t\.me\//,'').replace(/^@/,'');
+    const who=nick?el('a',{href:'https://t.me/'+encodeURIComponent(nick),target:'_blank',rel:'noopener',textContent:name||'@'+nick}):name;
+    return el('p',{},el('span',{textContent:role+' '}),who);
+  });
+$('people').append(...people());
+$('credits').append(...people());
+if(D.availableUntil){$('until').hidden=false;$('until').textContent='Страница доступна до '+D.availableUntil}
+
+D.rooms.forEach((r,i)=>{
+  const b=el('button',{textContent:r.name,onclick:()=>show(i,true)});
+  b.setAttribute('role','tab');$('tabs').append(b);
+});
+// Архив собирается в браузере из исходных рендеров, без сжатия (формат ZIP, метод store)
+const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc32=a=>{let c=0xFFFFFFFF;for(let i=0;i<a.length;i++)c=crcTable[(c^a[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+const record=fields=>{ // [размер в байтах, значение]
+  const v=new DataView(new ArrayBuffer(fields.reduce((n,f)=>n+f[0],0)));let o=0;
+  for(const [n,x] of fields){n===2?v.setUint16(o,x,true):v.setUint32(o,x,true);o+=n}
+  return v.buffer;
+};
+async function makeZip(list,progress){
+  const now=new Date(),time=now.getHours()<<11|now.getMinutes()<<5|now.getSeconds()>>1;
+  const date=(now.getFullYear()-1980)<<9|(now.getMonth()+1)<<5|now.getDate();
+  const body=[],dir=[];let pos=0,dirSize=0,got=0;
+  for(const f of list){
+    const res=await fetch(f.url);if(!res.ok)throw new Error(res.status);
+    const data=new Uint8Array(await res.arrayBuffer());
+    if(data.length!==f.bytes)throw new Error('size');
+    const name=new TextEncoder().encode(f.name);
+    const common=[[2,20],[2,0x800],[2,0],[2,time],[2,date],[4,crc32(data)],[4,data.length],[4,data.length],[2,name.length],[2,0]];
+    body.push(record([[4,0x04034b50],...common]),name,new Blob([data]));
+    dir.push(record([[4,0x02014b50],[2,20],...common,[2,0],[2,0],[2,0],[4,0],[4,pos]]),name);
+    pos+=30+name.length+data.length;dirSize+=46+name.length;
+    progress(got+=data.length);
+  }
+  const end=record([[4,0x06054b50],[2,0],[2,0],[2,list.length],[2,list.length],[4,dirSize],[4,pos],[2,0]]);
+  return new Blob([...body,...dir,end],{type:'application/zip'});
+}
+const archive=(label,zipName,list)=>{
+  const total=list.reduce((n,f)=>n+f.bytes,0);
+  const info=el('span',{textContent:size(total)});
+  const b=el('button',{},el('span',{textContent:label}),info);
+  b.onclick=async()=>{
+    b.disabled=true;info.textContent='0%';
+    try{
+      const url=URL.createObjectURL(await makeZip(list,n=>info.textContent=Math.round(n/total*100)+'%'));
+      const a=el('a',{href:url,download:zipName+'.zip'});document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      info.textContent='Готово';
+    }catch{info.textContent='Ошибка, повторите'}
+    b.disabled=false;
+  };
+  return b;
+};
+const files=(r,folder)=>r.shots.map(s=>({url:s.full,bytes:s.bytes,name:folder+s.name}));
+$('menu').append(archive('Все рендеры',D.title,D.rooms.flatMap(r=>files(r,r.folder+'/'))),...D.rooms.map(r=>archive(r.name,r.name,files(r,''))));
+document.addEventListener('click',e=>{if(!$('dl').contains(e.target))$('dl').open=false});
+
+function show(i,scroll){
+  room=i;
+  [...$('tabs').children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);if(k===i)$('tabs').scrollTo({left:b.offsetLeft-$('tabs').offsetLeft-20})});
+  $('gallery').replaceChildren(...all.map((s,k)=>[s,k]).filter(([s])=>s.ri===i).map(([s,k])=>{
+    const label=s.room+', рендер '+(s.i+1);
+    const open=el('button',{onclick:()=>openAt(k)},el('img',{src:s.thumb,alt:label,loading:'lazy'}));
+    const save=el('a',{href:s.full,download:s.name,title:'Скачать рендер'});
+    save.setAttribute('aria-label','Скачать: '+label);
+    save.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
+    const box=el('div',{className:'shot'},open,save);
+    box.style.setProperty('--r',s.ratio);
+    return box;
+  }));
+  const more=D.rooms[i+1];
+  $('next').hidden=!more;
+  if(more)$('next').textContent='Дальше: '+more.name;
+  if(scroll)$('gallery').scrollIntoView();
+}
+$('next').onclick=()=>show(room+1,true);
+
+function draw(){
+  const s=all[at];
+  $('big').src=s.view;$('big').alt=s.room+', рендер '+(s.i+1);
+  $('where').textContent=s.room+', '+(s.i+1)+' из '+s.n;
+  $('save').href=s.full;$('save').download=s.name;
+  $('prev').hidden=at===0;$('nxt').hidden=at===all.length-1;
+  for(const k of [at+1,at-1])if(all[k])new Image().src=all[k].view;
+}
+function openAt(k){at=k;draw();if(!$('viewer').open)$('viewer').showModal()}
+function go(d){if(all[at+d]){at+=d;draw()}}
+$('start').onclick=()=>openAt(0);
+$('prev').onclick=()=>go(-1);
+$('nxt').onclick=()=>go(1);
+$('close').onclick=()=>$('viewer').close();
+$('viewer').addEventListener('close',()=>{if(document.fullscreenElement)document.exitFullscreen();if(all[at].ri!==room)show(all[at].ri)});
+if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('viewer').requestFullscreen();
+document.addEventListener('keydown',e=>{
+  if(!$('viewer').open)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+});
+let x0=null;
+$('stage').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+$('stage').addEventListener('touchmove',e=>{if(e.touches.length>1)x0=null},{passive:true});
+$('stage').addEventListener('touchend',e=>{
+  if(x0===null||(window.visualViewport&&visualViewport.scale>1.05))return;
+  const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)go(d<0?1:-1);
+});
+show(0);
+}
+</script>
+</body>
+</html>
